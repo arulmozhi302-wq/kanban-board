@@ -10,18 +10,17 @@ export default function Column({ column }) {
   const { tasks } = useTasks();
 
   return (
-  <div
-    ref={setNodeRef}
-    className="bg-white rounded-xl p-4 min-h-[420px]"
-  >
-    <h2 className="font-bold mb-4">{column.title}</h2>
+    <div
+      ref={setNodeRef}
+      className="bg-gray-100 rounded-lg p-4 min-h-[400px]"
+    >
+      <h2 className="font-bold mb-3">{column.title}</h2>
 
-    {tasks
-      .filter(task => task.status === column.id)
-      .map(task => (
-        <TaskCard key={task.id} task={task} />
-      ))}
-  </div>
-);
-
+      {tasks
+        .filter(task => task.status === column.id)
+        .map(task => (
+          <TaskCard key={task.id} task={task} />
+        ))}
+    </div>
+  );
 }

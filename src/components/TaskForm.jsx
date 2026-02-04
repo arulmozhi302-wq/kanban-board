@@ -25,24 +25,42 @@ export default function TaskForm() {
   };
 
   return (
-  <div className="flex justify-center mb-8">
-    <div className="flex flex-wrap gap-3 bg-white/20 p-4 rounded-lg">
+    <div className="p-4 rounded-lg flex flex-col md:flex-row gap-3 max-w-4xl mx-auto text-black">
+      
+      {/* Task Title */}
+      <input
+        className="border p-2 rounded flex-1"
+        placeholder="Task name"
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+      />
 
-      <input className="border p-2 rounded w-48" placeholder="Task name" />
-      <input className="border p-2 rounded w-60" placeholder="Description" />
+      {/* Description */}
+      <input
+        className="border p-2 rounded flex-1"
+        placeholder="Description"
+        value={description}
+        onChange={(e) => setDescription(e.target.value)}
+      />
 
-      <select className="border p-2 rounded">
-        <option>To Do</option>
-        <option>In Progress</option>
-        <option>Done</option>
+      {/* Status */}
+      <select
+        className="border p-2 rounded"
+        value={status}
+        onChange={(e) => setStatus(e.target.value)}
+      >
+        <option value="todo">To Do</option>
+        <option value="inprogress">In Progress</option>
+        <option value="done">Done</option>
       </select>
 
-      <button className="bg-black text-white px-6 rounded">
+      {/* Add Button */}
+      <button
+        onClick={handleSubmit}
+        className="bg-black text-white px-6 rounded"
+      >
         Add
       </button>
-
     </div>
-  </div>
-);
-
+  );
 }

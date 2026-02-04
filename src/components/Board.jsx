@@ -26,13 +26,14 @@ export default function Board() {
 
  return (
   <DndContext onDragEnd={handleDragEnd}>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-6 px-4">
-      {columns.map(col => (
-        <Column key={col.id} column={col} />
-      ))}
+    <div className="flex justify-center">
+      <div className="grid md:grid-cols-3 gap-6 w-full max-w-6xl">
+        {columns.map(col => (
+          <Column key={col.id} column={col} />
+        ))}
+      </div>
     </div>
   </DndContext>
 );
-
 
 }
